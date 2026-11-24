@@ -1,0 +1,123 @@
+:root {
+    --cor-primaria: #a81717;
+    --cor-fundo: #f1f5f9;
+    --cor-borda: #04dd28;
+}
+
+/* Configuração geral usando Grid direto no body */
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+    line-height: 1.5;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 1.5rem;
+    grid-template-areas:
+        "header header"
+        "aside main";
+}
+
+header > h2{
+    display: none;
+}
+
+/* Cabeçalho original (.pagina-principal) */
+.pagina-principal {
+    grid-area: header;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    padding: 1.5em;
+    border-radius: 8px;
+}
+
+.pagina-principal h1,
+.pagina-principal p {
+    margin: 0 0 0.5rem 0;
+}
+
+.pagina-principal h2 {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    opacity: 0.9;
+}
+
+/* Menu de navegação original (nav.principal) */
+nav.principal {
+    grid-area: aside;
+    background-color: #ffffff;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 1.5em;
+}
+
+nav.principal ul,
+nav.principal ol {
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+nav.principal li {
+    margin-bottom: 0.4rem;
+}
+
+/* Remoção do sublinhado e efeito hover nos links da <nav> */
+nav.principal a {
+    color: #006eff;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav.principal a:hover {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+/* Esconde a linha horizontal (<hr>) para não quebrar o grid */
+hr {
+    display: none;
+}
+
+/* Conteúdo final (h2 e p soltos após o hr) */
+body > h2,
+body > p {
+    grid-area: main;
+    background-color: #ffffff;
+    padding: 1em;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    margin: 0;
+}
+
+/* Ajuste para evitar sobreposição do h2 e p na mesma área do grid */
+body > h2 {
+    align-self: start;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding-bottom: 0.5rem;
+}
+
+body > p {
+    align-self: start;
+    margin-top: 3.5rem;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding-top: 0.5rem;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "aside"
+            "main";
+    }
+}
